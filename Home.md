@@ -26,14 +26,14 @@ Add a custom knob `image`. For best result, use a PNG and set the slider's `heig
 ```
 $('#slider').sGlide({
 	startAt: 38,
-	roundedCorners: false,
+	pill: false,
 	width: 60,
 	snapPoints: 9,
 	snapMarkers: true
 });
 ```
 
-To get right-angle corners, set `roundedCorners` to false. To enable "snapping", simply set the number of `snapPoints`, and optionally add `snapMarkers` to make the points visible.
+To get right-angle corners, set `pill` to false. To enable "snapping", simply set the number of `snapPoints`, and optionally add `snapMarkers` to make the points visible.
 ***
 ```
 $('#slider').sGlide({
@@ -46,3 +46,18 @@ $('#slider').sGlide({
 ```
 
 To disable interactivity, simply set the `disabled` boolean to true. Inject a percentage value to the `startAt` parameter to visually represent the returned data.
+***
+```
+$('#slider').sGlide({
+	startAt: 33.33,
+	flat: true,
+	width: 300,
+	unit: 'px',
+	snapPoints: 4,
+	snapMarkers: true,
+	vertical: true,
+	showKnob: false
+});
+```
+
+Want a `vertical` bar? Set the boolean property to true. Note: the width and height settings function as though the slider is still in its default horizontal state. Apply margin styles on the shell to position it properly. Hide the handle by setting the `showKnob` property to false.
