@@ -14,38 +14,47 @@ $('#slider').sGlide({
 	startAt: 70,
 	colorStart: '#3a4d31',
 	colorEnd: '#7bb560',
+	buttons: true,
 	drag: function(o){
+		var pct = Math.round(o.value)+'%';
+		$('#percentage').html(pct);
+	},
+	onButton: function(o){
 		var pct = Math.round(o.value)+'%';
 		$('#percentage').html(pct);
 	}
 });
 ```
 
-Add a custom knob `image`. For best result, use a PNG and set the slider's `height` lower than that of its knob. For color shifting, add both `colorStart` & `colorEnd`, and give them standard CSS values. Extract slider data from the `drag` callback. Use `drop` instead if you only need data when the handle has been dropped.
+Add a custom knob `image`. For best result, use a PNG and set the slider's `height` lower than that of its knob. For color shifting, add both `colorStart` & `colorEnd`, and give them standard CSS values. Extract slider data from the `drag` callback. Use `drop` instead if you only need data when the handle has been dropped. `onSnap` is available as of v1.8.5, and `onButton` & `onload` as of v1.9.0. The `buttons` setting flanks the slider with -/+ buttons, and also enables `onButton`.
 ***
 ```
 $('#slider').sGlide({
 	startAt: 38,
 	pill: false,
 	width: 60,
-	snapPoints: 9,
-	snapMarkers: true
+	snap: {
+		points: 9,
+		markers: true
+	}
 });
 ```
 
-To get right-angle corners, set `pill` to false. To enable "snapping", simply set the number of `snapPoints`, and optionally add `snapMarkers` to make the points visible.
+To get right-angle corners, set `pill` to false. To enable snapping, set the number of snap points (1-9), and optionally show or hide its markers. Additionally, you can set the boolean for `hard` snapping, **or** the boolean to snap `onlyOnDrop`.
 ***
 ```
 $('#slider').sGlide({
 	startAt: 50,
 	height: 20,
-	snapPoints: 3,
-	snapMarkers: false,
+	snap: {
+		points: 3,
+		markers: false
+	},
 	disabled: true
 });
 ```
 
-To disable interactivity, simply set the `disabled` boolean to true. Inject a percentage value to the `startAt` parameter to visually represent the returned data.
+To disable interactivity, simply set the `disabled` boolean to true. Inject a percentage value to the `startAt` parameter to visually represent your data.
 ***
 ```
 $('#slider').sGlide({
@@ -53,8 +62,11 @@ $('#slider').sGlide({
 	flat: true,
 	width: 300,
 	unit: 'px',
-	snapPoints: 4,
-	snapMarkers: true,
+	snap: {
+		points: 4,
+		markers: true,
+		hard: true
+	},
 	vertical: true,
 	showKnob: false
 });
