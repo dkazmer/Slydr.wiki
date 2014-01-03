@@ -26,7 +26,7 @@ $('#slider').sGlide({
 });
 ```
 
-Add a custom knob `image`. For best result, use a PNG and set the slider's `height` lower than that of its knob. For color shifting, add both `colorStart` & `colorEnd`, and give them standard CSS values. Extract slider data from the `drag` callback. Use `drop` instead if you only need data when the handle has been dropped. `onSnap` is available as of v1.8.5, and `onButton` & `onload` as of v1.9.0. The `buttons` setting flanks the slider with -/+ buttons, and also enables `onButton`.
+Add a custom knob `image`. For best result, use a PNG and set the slider's `height` lower than that of its knob. For color shifting, add both `colorStart` & `colorEnd`, and give them standard CSS values. Extract slider data from the `drag` callback. Use `drop` instead if you only need data when the handle has been dropped. `onSnap` is available as of v1.8.5, and `onButton` & `onload` as of v1.9.0. The `buttons` setting flanks the slider with &minus;/+ buttons, and also enables `onButton`. To enable the keyboard arrow controls, just add `data-keys="true"` to the main shell.
 ***
 ```
 $('#slider').sGlide({
