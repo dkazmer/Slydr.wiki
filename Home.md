@@ -1,6 +1,6 @@
 # Welcome to the sGlide wiki!
 
-**sGlide** is a jQuery plugin that generates a simple, _light-weight_, feature-rich slider, which can be easily customized and styled using regular CSS. [See it in action](http://www.iframework.net/sGlide/) ■
+**sGlide** is a jQuery plugin that generates a simple, _light-weight_, feature-rich slider, which can be easily customized and styled using regular CSS. [See it in action](http://www.webshifted.com/sGlide/) ■
 
 ***
 
